@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rīga Taxi Transfers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    header img {
+      max-width: 100%;
+      height: auto;
+    }
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: #0078d7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .price-box {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #fff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Rīga Taxi Transfers</h1>
+  <p>Reliable transfers in Rīga, Jūrmala, and across the Baltics</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Riga_International_Airport_%282018%29.jpg" alt="Riga Airport">
+</header>
+
+<main>
+  <h2>Book Your Ride</h2>
+  <form id="bookingForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <label for="pickup">Pickup Location:</label>
+    <input type="text" id="pickup" name="pickup" required>
+
+    <label for="dropoff">Drop-off Location:</label>
+    <input type="text" id="dropoff" name="dropoff" required>
+
+    <label for="distance">Estimated Distance (km):</label>
+    <input type="number" id="distance" name="distance" required min="1">
+
+    <label for="duration">Estimated Duration (minutes):</label>
+    <input type="number" id="duration" name="duration" required min="1">
+
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="time">Time:</label>
+    <input type="time" id="time" name="time" required>
+
+    <label for="passengers">Passengers:</label>
+    <input type="number" id="passengers" name="passengers" required min="1">
+
+    <label>Extras:</label>
+    <input type="checkbox" id="airport" name="airport" value="Airport Pickup Fee">
+    <label for="airport">+2€ Airport start</label><br>
+    <input type="checkbox" id="sign" name="sign" value="Arrival Hall Sign">
+    <label for="sign">+5€ Pickup with sign</label>
+
+    <div class="price-box" id="priceBox">Estimated Price: €0.00</div>
+
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="_replyto" required>
+
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" name="phone" required>
+
+    <button type="button" onclick="calculatePrice()">Calculate Price</button>
+    <button type="submit">Book Now</button>
+  </form>
+</main>
+
+<footer>
+  <p>© 2025 Rīga Taxi Transfers | Contact: atisj@hotmail.lv</p>
+</footer>
+
+<script>
+function calculatePrice() {
+  let distance = parseFloat(document.getElementById('distance').value) || 0;
+  let duration = parseFloat(document.getElementById('duration').value) || 0;
+  let airport = document.getElementById('airport').checked ? 2 : 0;
+  let sign = document.getElementById('sign').checked ? 5 : 0;
+
+  let price = 2.13 + (2.50 * distance) + (0.35 * duration) + airport + sign;
+
+  // Discounts
+  if (distance > 100) {
+    price *= 0.8; // 20% discount
+  } else if (distance > 50) {
+    price *= 0.9; // 10% discount
+  }
+
+  document.getElementById('priceBox').innerText = "Estimated Price: €" + price.toFixed(2);
+}
+</script>
+
+</body>
+</html>
